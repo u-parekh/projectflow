@@ -5,7 +5,6 @@ import { EmptyState } from '../../components/EmptyState.jsx';
 import { loadProjects, projectsReset } from './projectsSlice.js';
 import { selectProjectsError, selectProjectsLoadStatus } from './projectSelectors.js';
 
-/** Shows a skeleton while projects load, an error with recovery actions, or the children once ready. */
 export function ProjectsGate({ children }) {
   const dispatch = useDispatch();
   const status = useSelector(selectProjectsLoadStatus);

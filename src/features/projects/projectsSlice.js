@@ -6,7 +6,7 @@ export const loadProjects = createAsyncThunk('projects/load', () => fetchProject
 
 const initialState = {
   items: [],
-  status: 'idle', // idle | loading | succeeded | failed
+  status: 'idle',
   error: null,
 };
 
@@ -54,7 +54,6 @@ const projectsSlice = createSlice({
     projectDeleted(state, action) {
       state.items = state.items.filter((project) => project.id !== action.payload);
     },
-    // Dispatched for realtime server events. Unknown projects and invalid statuses are ignored.
     projectStatusUpdated(state, action) {
       const { projectId, status, updatedAt } = action.payload;
       const project = findProject(state, projectId);

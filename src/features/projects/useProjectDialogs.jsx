@@ -5,13 +5,9 @@ import { toastShown } from '../toasts/toastsSlice.js';
 import { ProjectFormDialog } from './ProjectFormDialog.jsx';
 import { projectAdded, projectDeleted, projectUpdated } from './projectsSlice.js';
 
-/**
- * Owns the create/edit/delete dialogs and the Redux dispatches behind them, so pages only
- * wire buttons to `openCreate`, `openEdit` and `requestDelete` and render `dialogs`.
- */
 export function useProjectDialogs() {
   const dispatch = useDispatch();
-  const [formTarget, setFormTarget] = useState(null); // null = closed, 'new' = create, project = edit
+  const [formTarget, setFormTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   function handleSave(values) {

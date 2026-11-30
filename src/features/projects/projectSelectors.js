@@ -23,7 +23,6 @@ const COMPARATORS = {
   'name-desc': (a, b) => byName(b, a),
 };
 
-/** Pure: filter() returns a new array before sort(), so the Redux collection is never mutated. */
 export function filterAndSortProjects(projects, { status = 'all', query = '', sort = 'newest' } = {}) {
   const needle = query.trim().toLowerCase();
   return projects

@@ -50,7 +50,7 @@ test('remote status event updates the project and logs activity once', () => {
   const store = makeStore();
   const update = { projectId: 'prj-customer-portal', status: 'in_progress', updatedAt: '2026-11-30T10:00:00.000Z' };
   store.dispatch(remoteStatusReceived(update));
-  store.dispatch(remoteStatusReceived(update)); // same status again: no-op
+  store.dispatch(remoteStatusReceived(update));
   const project = store.getState().projects.items.find((p) => p.id === update.projectId);
   assert.equal(project.status, 'in_progress');
   assert.equal(project.updatedAt, update.updatedAt);
@@ -65,7 +65,6 @@ test('search, filter and sort combine without mutating the source', () => {
     result.map((p) => p.name),
     ['Mobile App Development'],
   );
-  // "component" only appears in a description
   assert.deepEqual(
     filterAndSortProjects(source, { query: 'component' }).map((p) => p.id),
     ['prj-design-system'],

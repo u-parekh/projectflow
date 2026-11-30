@@ -1,6 +1,5 @@
 export { PROJECT_STATUSES } from '../../../shared/projects.js';
 
-// Display details per status. Each badge pairs a 700/800 text shade with a light background (WCAG AA contrast).
 export const STATUS_META = {
   planned: {
     label: 'Planned',
@@ -28,7 +27,6 @@ export const STATUS_META = {
   },
 };
 
-/** Maps a URL segment such as "in-progress" to its status key; undefined when unknown. */
 export function statusFromSlug(slug) {
   return Object.keys(STATUS_META).find((status) => STATUS_META[status].slug === slug);
 }

@@ -9,7 +9,6 @@ import { DESCRIPTION_MAX_LENGTH, validateProject } from './validateProject.js';
 
 const EMPTY_VALUES = { name: '', description: '', status: 'planned' };
 
-/** Create form when `project` is null, edit form (prefilled) otherwise. */
 export function ProjectFormDialog({ project, onSubmit, onClose }) {
   const projects = useSelector(selectProjects);
   const [values, setValues] = useState(
@@ -23,7 +22,6 @@ export function ProjectFormDialog({ project, onSubmit, onClose }) {
   function handleChange(event) {
     const next = { ...values, [event.target.name]: event.target.value };
     setValues(next);
-    // Validate live only after the first submit attempt, so users aren't nagged while typing.
     if (hasSubmitted) setErrors(validateProject(next, projects, project?.id));
   }
 

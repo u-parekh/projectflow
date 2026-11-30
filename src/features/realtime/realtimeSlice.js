@@ -6,8 +6,8 @@ import { PROJECT_STATUSES } from '../projects/status.js';
 const MAX_ACTIVITY = 8;
 
 const initialState = {
-  connection: 'connecting', // connecting | connected | disconnected
-  enabled: true, // live updates can be paused from Settings
+  connection: 'connecting',
+  enabled: true,
   activity: [],
 };
 
@@ -29,10 +29,8 @@ const realtimeSlice = createSlice({
 
 export const { connectionChanged, liveUpdatesToggled, activityLogged } = realtimeSlice.actions;
 
-/** Applies a server event to the project collection and records it in the activity feed. */
 export const remoteStatusReceived = (update) => (dispatch, getState) => {
   const project = selectProjectById(getState(), update?.projectId);
-  // Ignore projects deleted locally, malformed payloads and no-op changes.
   if (!project || !PROJECT_STATUSES.includes(update.status) || project.status === update.status) return;
 
   dispatch(projectStatusUpdated(update));

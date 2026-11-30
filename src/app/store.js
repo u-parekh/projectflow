@@ -12,7 +12,6 @@ export const store = configureStore({
   },
 });
 
-// Persist the project collection whenever it changes, so CRUD work survives a page refresh.
 let lastSavedItems = null;
 store.subscribe(() => {
   const { items, status } = store.getState().projects;

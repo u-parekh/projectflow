@@ -22,7 +22,6 @@ export default function ProjectsPage() {
 
   if (!status) return <Navigate to="/projects" replace />;
 
-  // The URL is the source of truth for the status filter, so filtered views are linkable.
   const handleStatusChange = (next) => navigate(next === 'all' ? '/projects' : `/projects/${STATUS_META[next].slug}`);
 
   return (

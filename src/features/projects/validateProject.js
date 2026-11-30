@@ -3,7 +3,6 @@ import { PROJECT_STATUSES } from './status.js';
 export const NAME_MAX_LENGTH = 80;
 export const DESCRIPTION_MAX_LENGTH = 240;
 
-/** Returns { field: message }. An empty object means the values are valid. */
 export function validateProject(values, existingProjects = [], editingId = null) {
   const errors = {};
   const name = values.name.trim();

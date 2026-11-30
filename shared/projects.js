@@ -1,6 +1,3 @@
-// Shared by the React app (initial data) and the Socket.IO server (which projects to update),
-// so both sides always agree on project IDs and status values.
-
 export const PROJECT_STATUSES = ['planned', 'in_progress', 'completed', 'on_hold'];
 
 export const SEED_PROJECTS = [

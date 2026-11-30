@@ -7,7 +7,6 @@ export function getSeedProjects() {
   return SEED_PROJECTS.map((project) => ({ ...project }));
 }
 
-// shortcut: localStorage stands in for a REST API; replace these two functions with fetch calls when a backend exists.
 export function fetchProjects() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -25,6 +24,5 @@ export function saveProjects(projects) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
   } catch {
-    // Storage full or disabled (e.g. private mode): the app keeps working from memory.
   }
 }

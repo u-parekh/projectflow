@@ -7,7 +7,6 @@ const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 const UPDATE_INTERVAL_MS = Number(process.env.UPDATE_INTERVAL_MS) || 8000;
 
 const httpServer = createServer((req, res) => {
-  // Plain health check so it is easy to confirm the server is up.
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ ok: true, clients: io.engine.clientsCount }));
 });
@@ -16,7 +15,6 @@ const io = new Server(httpServer, {
   cors: { origin: CLIENT_ORIGIN.split(',').map((origin) => origin.trim()) },
 });
 
-// The server remembers the last status it sent for each project so every update is a real change.
 const currentStatus = new Map(SEED_PROJECTS.map((project) => [project.id, project.status]));
 
 function pickRandom(list) {

@@ -9,11 +9,6 @@ import { ProjectToolbar } from './ProjectToolbar.jsx';
 import { selectStatusCounts, selectVisibleProjects } from './projectSelectors.js';
 import { STATUS_META } from './status.js';
 
-/**
- * Search + filter + sort + list. Search text and sort order are view state, so they live here;
- * the status filter is passed in because pages control it (URL or local state). The Redux
- * collection itself is only ever read here.
- */
 export function ProjectManager({ status, onStatusChange, onCreate, onEdit, onDelete }) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('newest');

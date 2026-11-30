@@ -10,7 +10,6 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <OverviewPage /> },
-      // /projects, /projects/in-progress, /projects/completed, ...
       { path: 'projects/:statusSlug?', element: <ProjectsPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },

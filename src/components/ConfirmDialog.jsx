@@ -23,7 +23,6 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
         </div>
       </div>
       <div className="flex justify-end gap-2 rounded-b-xl border-t border-zinc-100 bg-zinc-50 px-6 py-3">
-        {/* Cancel comes first so it receives initial focus: the safe choice for a destructive action. */}
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
