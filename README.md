@@ -24,14 +24,13 @@ npm run preview   # serve the build locally
 ```
 
 ## Environment variables
-
-Copy `.env.example` to `.env` if you need to change the defaults.
+ `.env` if you need to change the defaults.
 
 | Variable | Used by | Default |
 | --- | --- | --- |
-| `VITE_SOCKET_URL` | frontend | `http://localhost:4000` |
+| `VITE_SOCKET_URL` | frontend url | `http://localhost:4000` |
 | `PORT` | server | `4000` |
-| `CLIENT_ORIGIN` | server (CORS, comma-separated) | `http://localhost:5173` |
+| `CLIENT_ORIGIN` | server url (CORS, comma-separated) | `http://localhost:5173` |
 | `UPDATE_INTERVAL_MS` | server | `8000` |
 
 ## Features
